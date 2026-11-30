@@ -7,6 +7,8 @@ export const siteConfig = {
   name: "gioxx/WordPress",
   author: "Gioxx",
   githubUser: "gioxx",
+  siteUrl: "https://wordpress.gxware.org",
+  ogImage: "https://wordpress.gxware.org/og-image.png",
   githubUserUrl: "https://github.com/gioxx",
   siteRepoUrl: "https://github.com/gioxx/wordpress.gioxx.org",
   blogUrl: "https://gioxx.org/tag/wordpress/",

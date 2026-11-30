@@ -74,29 +74,45 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${siteConfig.name} — Plugin Gallery` },
-      {
-        name: "description",
-        content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
-      },
-      { name: "author", content: siteConfig.githubUser },
-      { property: "og:title", content: `${siteConfig.name} — Plugin Gallery` },
-      {
-        property: "og:description",
-        content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-    ],
-  }),
+  head: ({ matches }) => {
+    // Absolute URL of the page being rendered, for og:url and the canonical link.
+    const path = matches[matches.length - 1]?.pathname ?? "/";
+    const pageUrl = `${siteConfig.siteUrl}${path === "/" ? "/" : path.replace(/\/$/, "")}`;
+    const ogAlt = `${siteConfig.name}: handcrafted plugins for ${siteConfig.product.name}`;
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: `${siteConfig.name} — Plugin Gallery` },
+        {
+          name: "description",
+          content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
+        },
+        { name: "author", content: siteConfig.githubUser },
+        { property: "og:title", content: `${siteConfig.name} — Plugin Gallery` },
+        {
+          property: "og:description",
+          content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
+        },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: siteConfig.name },
+        { property: "og:url", content: pageUrl },
+        { property: "og:image", content: siteConfig.ogImage },
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: ogAlt },
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:image", content: siteConfig.ogImage },
+        { name: "twitter:image:alt", content: ogAlt },
+      ],
+      links: [
+        { rel: "canonical", href: pageUrl },
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
