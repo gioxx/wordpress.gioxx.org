@@ -139,7 +139,7 @@ export const plugins: Plugin[] = [
     tags: ["GitHub", "Gist", "Code"],
     stars: "—",
     version: "0.3.1",
-    status: "beta",
+    status: "stable",
     wpMin: "6.5+",
     phpCompat: "8.1+",
     github: repo("wp-gistful"),
