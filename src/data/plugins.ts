@@ -28,6 +28,8 @@ export type Plugin = {
   wpMin: string;
   phpCompat: string;
   github: string;
+  /** Folder inside wp-content/plugins, as in the release zip (and on WordPress.org). Defaults to slug. */
+  folder?: string;
   download: string;
   features: Localized<string[]>;
   install: string[];
@@ -191,6 +193,7 @@ export const plugins: Plugin[] = [
     wpMin: "6.5+",
     phpCompat: "8.1+",
     github: repo("wp-gistful"),
+    folder: "gistful",
     download: dl("wp-gistful"),
     wporg: "https://wordpress.org/plugins/gistful-for-github/",
     features: {
@@ -219,7 +222,7 @@ export const plugins: Plugin[] = [
     },
     install: [
       "cd wp-content/plugins",
-      "git clone https://github.com/gioxx/wp-gistful",
+      "git clone https://github.com/gioxx/wp-gistful gistful",
       "# Activate 'Gistful for GitHub' — also available on the official WordPress.org directory",
       "# Settings → Gistful: enable the [gist] takeover if GistPress or Jetpack also handles [gist]",
       "# Optional: Tools → Gistful Migration to import GistPress backups and clean up its data",
@@ -259,7 +262,7 @@ export const plugins: Plugin[] = [
     },
     install: [
       "cd wp-content/plugins",
-      "git clone https://github.com/gioxx/wp-posts-to-github",
+      "git clone https://github.com/gioxx/wp-posts-to-github posts-to-github-md",
       "# Activate 'Posts to GitHub' and configure your repository under Settings",
     ],
     wporg: "https://wordpress.org/plugins/posts-to-github-md/",
@@ -283,6 +286,7 @@ export const plugins: Plugin[] = [
     wpMin: "6.0+",
     phpCompat: "7.4+",
     github: repo("wp-lsi-reloaded"),
+    folder: "lightweight-social-icons-reloaded",
     download: dl("wp-lsi-reloaded"),
     wporg: "https://wordpress.org/plugins/reloaded-social-icons/",
     features: {
@@ -305,7 +309,7 @@ export const plugins: Plugin[] = [
     },
     install: [
       "cd wp-content/plugins",
-      "git clone https://github.com/gioxx/wp-lsi-reloaded",
+      "git clone https://github.com/gioxx/wp-lsi-reloaded lightweight-social-icons-reloaded",
       "# Activate 'Reloaded Social Icons' — also available on the official WordPress.org directory",
       "# Then deactivate the original plugin: your existing widget configuration is preserved automatically",
     ],
@@ -374,6 +378,7 @@ export const plugins: Plugin[] = [
     wpMin: "6.0+",
     phpCompat: "7.4+",
     github: repo("wp-simplealexa"),
+    folder: "wp-simplealexa",
     download: dl("wp-simplealexa"),
     features: {
       en: [
@@ -444,7 +449,7 @@ export const plugins: Plugin[] = [
     },
     install: [
       "cd wp-content/plugins",
-      "git clone https://github.com/gioxx/wp-tag-loom",
+      "git clone https://github.com/gioxx/wp-tag-loom tag-loom",
       "# Activate 'Tag Loom' — also available on the official WordPress.org directory",
       "# Configure an AI provider in the WordPress settings (only needed for the 'AI Analysis' tab)",
     ],
