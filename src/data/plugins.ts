@@ -1,4 +1,5 @@
 import {
+  Hash,
   CodeXml,
   UserMinus,
   Radio,
@@ -43,6 +44,53 @@ const dl = (name: string) =>
 
 export const plugins: Plugin[] = [
   // Ordine alfabetico
+  {
+    slug: "anchorline",
+    name: "Anchorline",
+    tagline: {
+      en: "Menu items that link to a section of a page (like /#contact) stop looking like the current page, with an optional highlight while the section is on screen.",
+      it: "Le voci di menu che puntano a una sezione della pagina (come /#contatti) smettono di sembrare la pagina corrente, con un'evidenziazione opzionale mentre la sezione è sullo schermo.",
+    },
+    description: {
+      en: "WordPress ignores the part after # when it decides which menu item is current, so every anchor item on a page (like /#services or /#contact) is highlighted as the current page at the same time, together with its dropdown parent. Anchorline fixes that with no settings: anchor items never get current-menu-item or aria-current, and their parents lose the state they got only because of them. Optionally, it highlights an anchor item while its section is on screen (scroll spy), with a top offset for sticky headers and the theme's own current-item styling. Born on gioxx.org, where the 'Software' menu item links to a section of the home page.",
+      it: "WordPress ignora la parte dopo il # quando decide quale voce di menu è quella corrente, quindi tutte le voci-ancora di una pagina (come /#servizi o /#contatti) risultano evidenziate come pagina corrente insieme, con la loro voce padre della tendina. Anchorline risolve il problema senza impostazioni: le voci-ancora non ricevono mai current-menu-item né aria-current, e i genitori perdono lo stato ricevuto solo per colpa loro. In più, se vuoi, evidenzia la voce-ancora mentre la sua sezione è sullo schermo (scroll spy), con un offset per gli header sticky e lo stile del tema per la voce corrente. Nato su gioxx.org, dove la voce di menu 'Software' punta a una sezione della home.",
+    },
+    icon: Hash,
+    tags: ["Menu", "Navigation", "Anchors"],
+    stars: "—",
+    version: "1.0.0",
+    status: "stable",
+    wpMin: "6.3+",
+    phpCompat: "7.4+",
+    github: repo("wp-anchorline"),
+    download: dl("wp-anchorline"),
+    features: {
+      en: [
+        "Anchor menu items are never marked as the current page (no current-menu-item, no aria-current=\"page\").",
+        "Dropdown parents lose the current-menu-parent / current-menu-ancestor state that came only from an anchor child.",
+        "A bare # (placeholder for dropdown parents) is not treated as an anchor; the anchorline_is_anchor_item filter changes the rule.",
+        "Optional scroll highlight: anchorline-active and aria-current=\"location\" on the item whose section is on screen.",
+        "Optional current-menu-item while highlighted, so the theme styles it like the current page; the page's own item steps aside.",
+        "Top offset for fixed or sticky headers; about 2 KB of vanilla JavaScript, loaded only when the option is on.",
+        "Works with classic menus; the scroll highlight also works with the Navigation block.",
+      ],
+      it: [
+        "Le voci di menu con ancora non vengono mai segnate come pagina corrente (niente current-menu-item, niente aria-current=\"page\").",
+        "Le voci padre delle tendine perdono lo stato current-menu-parent / current-menu-ancestor ricevuto solo da un figlio-ancora.",
+        "Un # da solo (segnaposto per le voci padre) non è considerato un'ancora; il filtro anchorline_is_anchor_item cambia la regola.",
+        "Evidenziazione opzionale durante lo scroll: anchorline-active e aria-current=\"location\" sulla voce la cui sezione è sullo schermo.",
+        "current-menu-item opzionale durante l'evidenziazione, così il tema la colora come la pagina corrente; la voce della pagina si fa da parte.",
+        "Offset per header fissi o sticky; circa 2 KB di JavaScript senza dipendenze, caricato solo quando l'opzione è attiva.",
+        "Funziona con i menu classici; l'evidenziazione durante lo scroll funziona anche con il blocco Navigazione.",
+      ],
+    },
+    install: [
+      "cd wp-content/plugins",
+      "git clone https://github.com/gioxx/wp-anchorline anchorline",
+      "# Activate 'Anchorline - Menu Anchor Links': the fix works right away",
+      "# Optional: Settings > Reading > 'Menu anchor links (Anchorline)' to highlight items on scroll",
+    ],
+  },
   {
     slug: "disqus-recent-comments",
     name: "Disqus Recent Comments",
