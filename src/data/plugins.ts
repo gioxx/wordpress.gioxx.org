@@ -27,6 +27,8 @@ export type Plugin = {
   wpMin: string;
   phpCompat: string;
   github: string;
+  /** Folder inside wp-content/plugins, as in the release zip (and on WordPress.org). Defaults to slug. */
+  folder?: string;
   download: string;
   features: Localized<string[]>;
   install: string[];
@@ -143,6 +145,7 @@ export const plugins: Plugin[] = [
     wpMin: "6.5+",
     phpCompat: "8.1+",
     github: repo("wp-gistful"),
+    folder: "gistful",
     download: dl("wp-gistful"),
     wporg: "https://wordpress.org/plugins/gistful-for-github/",
     features: {
@@ -235,6 +238,7 @@ export const plugins: Plugin[] = [
     wpMin: "6.0+",
     phpCompat: "7.4+",
     github: repo("wp-lsi-reloaded"),
+    folder: "lightweight-social-icons-reloaded",
     download: dl("wp-lsi-reloaded"),
     wporg: "https://wordpress.org/plugins/reloaded-social-icons/",
     features: {
@@ -326,6 +330,7 @@ export const plugins: Plugin[] = [
     wpMin: "6.0+",
     phpCompat: "7.4+",
     github: repo("wp-simplealexa"),
+    folder: "wp-simplealexa",
     download: dl("wp-simplealexa"),
     features: {
       en: [
