@@ -84,7 +84,7 @@ export const plugins: Plugin[] = [
     },
     install: [
       "cd wp-content/plugins",
-      "git clone https://github.com/gioxx/wp-anchorline",
+      "git clone https://github.com/gioxx/wp-anchorline anchorline",
       "# Activate 'Anchorline - Menu Anchor Links': the fix works right away",
       "# Optional: Settings > Reading > 'Menu anchor links (Anchorline)' to highlight items on scroll",
     ],
