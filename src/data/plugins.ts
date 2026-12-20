@@ -58,7 +58,7 @@ export const plugins: Plugin[] = [
     icon: Hash,
     tags: ["Menu", "Navigation", "Anchors"],
     stars: "—",
-    version: "1.0.0",
+    version: "1.0.1",
     status: "stable",
     wpMin: "6.3+",
     phpCompat: "7.4+",
