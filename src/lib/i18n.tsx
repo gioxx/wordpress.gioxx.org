@@ -1,4 +1,13 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from "react";
+import { Check, Languages } from "lucide-react";
 
 export type Lang = "en" | "it";
 const STORAGE_KEY = "archivio-lang";
@@ -289,19 +298,103 @@ export function useI18n() {
   return ctx;
 }
 
+const LANGUAGE_NAMES: Record<Lang, string> = { en: "English", it: "Italiano" };
+
 export function LanguageToggle() {
   const { lang, setLang, t } = useI18n();
-  const next: Lang = lang === "en" ? "it" : "en";
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const langs = Object.keys(LANGUAGE_NAMES) as Lang[];
+
+  useEffect(() => {
+    if (!open) return;
+    // Focus the active language when the menu opens.
+    itemRefs.current[langs.indexOf(lang)]?.focus();
+    const onPointer = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  const onMenuKey = (e: ReactKeyboardEvent, i: number) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const step = e.key === "ArrowDown" ? 1 : -1;
+      itemRefs.current[(i + step + langs.length) % langs.length]?.focus();
+    } else if (e.key === "Tab") {
+      setOpen(false);
+    }
+  };
+
   return (
-    <button
-      type="button"
-      onClick={() => setLang(next)}
-      aria-label={`${t.language.label}: ${lang.toUpperCase()} (switch to ${next.toUpperCase()})`}
-      title={`${t.language.label}: ${lang.toUpperCase()}`}
-      className="h-8 px-2 grid place-items-center rounded-lg ring-1 ring-border hover:bg-foreground/5 transition-colors font-mono text-[10px] uppercase tracking-wider text-muted-foreground hover:text-foreground"
-    >
-      {lang}
-    </button>
+    <div ref={rootRef} className="relative">
+      <button
+        ref={buttonRef}
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label={`${t.language.label}: ${LANGUAGE_NAMES[lang]}`}
+        title={t.language.label}
+        className="size-8 grid place-items-center rounded-lg ring-1 ring-border hover:bg-foreground/5 transition-colors text-muted-foreground hover:text-foreground"
+      >
+        <Languages className="size-4" aria-hidden="true" />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          aria-label={t.language.label}
+          className="absolute right-0 top-full mt-2 min-w-40 rounded-xl bg-background ring-1 ring-border shadow-lg p-1 z-50"
+        >
+          {langs.map((code, i) => {
+            const active = code === lang;
+            return (
+              <button
+                key={code}
+                ref={(el) => {
+                  itemRefs.current[i] = el;
+                }}
+                type="button"
+                role="menuitemradio"
+                aria-checked={active}
+                lang={code}
+                onKeyDown={(e) => onMenuKey(e, i)}
+                onClick={() => {
+                  setLang(code);
+                  setOpen(false);
+                  buttonRef.current?.focus();
+                }}
+                className={`w-full flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm text-left transition-colors hover:bg-foreground/5 focus:bg-foreground/5 focus:outline-none ${
+                  active
+                    ? "text-foreground font-medium"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <span>{LANGUAGE_NAMES[code]}</span>
+                <Check
+                  className={`size-4 shrink-0 ${active ? "text-accent" : "invisible"}`}
+                  aria-hidden="true"
+                />
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }
 
