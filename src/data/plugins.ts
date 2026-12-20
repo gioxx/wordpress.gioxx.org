@@ -64,6 +64,7 @@ export const plugins: Plugin[] = [
     phpCompat: "7.4+",
     github: repo("wp-anchorline"),
     download: dl("wp-anchorline"),
+    wporg: "https://wordpress.org/plugins/anchorline/",
     features: {
       en: [
         "Anchor menu items are never marked as the current page (no current-menu-item, no aria-current=\"page\").",
@@ -87,7 +88,7 @@ export const plugins: Plugin[] = [
     install: [
       "cd wp-content/plugins",
       "git clone https://github.com/gioxx/wp-anchorline anchorline",
-      "# Activate 'Anchorline - Menu Anchor Links': the fix works right away",
+      "# Activate 'Anchorline - Menu Anchor Links': the fix works right away (also available on the official WordPress.org directory)",
       "# Optional: Settings > Reading > 'Menu anchor links (Anchorline)' to highlight items on scroll",
     ],
   },
