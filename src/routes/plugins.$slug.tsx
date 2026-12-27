@@ -31,7 +31,9 @@ export const Route = createFileRoute("/plugins/$slug")({
         { title: `${plugin.name} — ${siteConfig.product.name} Plugin` },
         { name: "description", content: tagline },
         { property: "og:title", content: `${plugin.name} — ${siteConfig.product.name} Plugin` },
+        { name: "twitter:title", content: `${plugin.name} — ${siteConfig.product.name} Plugin` },
         { property: "og:description", content: tagline },
+        { name: "twitter:description", content: tagline },
       ],
     };
   },

@@ -14,8 +14,13 @@ export const Route = createFileRoute("/about")({
         content: `The developer behind the ${siteConfig.product.name} plugin collection: philosophy, contributions and contact.`,
       },
       { property: "og:title", content: `About — ${siteConfig.name}` },
+      { name: "twitter:title", content: `About — ${siteConfig.name}` },
       {
         property: "og:description",
+        content: `The developer behind the ${siteConfig.product.name} plugin collection.`,
+      },
+      {
+        name: "twitter:description",
         content: `The developer behind the ${siteConfig.product.name} plugin collection.`,
       },
     ],

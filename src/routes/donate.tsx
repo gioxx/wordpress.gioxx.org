@@ -13,6 +13,15 @@ export const Route = createFileRoute("/donate")({
         content: `Support the development of ${siteConfig.name} plugins.`,
       },
       { property: "og:title", content: `Donate — ${siteConfig.name}` },
+      { name: "twitter:title", content: `Donate — ${siteConfig.name}` },
+      {
+        property: "og:description",
+        content: `Support the development of ${siteConfig.name} plugins.`,
+      },
+      {
+        name: "twitter:description",
+        content: `Support the development of ${siteConfig.name} plugins.`,
+      },
     ],
   }),
   component: Donate,
