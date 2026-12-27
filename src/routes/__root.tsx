@@ -89,13 +89,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
         },
         { name: "author", content: siteConfig.githubUser },
+        { name: "theme-color", content: "#295EE3" },
         { property: "og:title", content: `${siteConfig.name} — Plugin Gallery` },
+        { name: "twitter:title", content: `${siteConfig.name} — Plugin Gallery` },
         {
           property: "og:description",
           content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
         },
+        {
+          name: "twitter:description",
+          content: `Estensioni artigianali open-source per ${siteConfig.product.name}.`,
+        },
         { property: "og:type", content: "website" },
         { property: "og:site_name", content: siteConfig.name },
+        { property: "og:locale", content: "en_US" },
         { property: "og:url", content: pageUrl },
         { property: "og:image", content: siteConfig.ogImage },
         { property: "og:image:type", content: "image/png" },
@@ -110,6 +117,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { rel: "canonical", href: pageUrl },
         { rel: "stylesheet", href: appCss },
         { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
       ],
     };
   },
