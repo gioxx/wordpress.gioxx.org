@@ -31,7 +31,15 @@ export const Route = createFileRoute("/")({
         content: `${siteConfig.name} — My personal ${siteConfig.product.name} Plugin Gallery`,
       },
       {
+        name: "twitter:title",
+        content: `${siteConfig.name} — My personal ${siteConfig.product.name} Plugin Gallery`,
+      },
+      {
         property: "og:description",
+        content: `Handcrafted extensions for your ${siteConfig.product.name} ecosystem. Open-source plugins focused on performance, security and analytics.`,
+      },
+      {
+        name: "twitter:description",
         content: `Handcrafted extensions for your ${siteConfig.product.name} ecosystem. Open-source plugins focused on performance, security and analytics.`,
       },
     ],
