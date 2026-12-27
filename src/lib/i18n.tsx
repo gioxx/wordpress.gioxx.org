@@ -271,6 +271,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY) as Lang | null;
+    // The server cannot read localStorage: apply the stored value after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (stored === "en" || stored === "it") setLangState(stored);
   }, []);
 
