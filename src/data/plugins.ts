@@ -424,6 +424,7 @@ export const plugins: Plugin[] = [
     phpCompat: "7.4+",
     github: repo("wp-stray-draft-guard"),
     download: dl("wp-stray-draft-guard"),
+    wporg: "https://wordpress.org/plugins/stray-draft-guard/",
     features: {
       en: [
         "Unpublished posts (draft, pending, scheduled) that share a published post's slug are dropped from single views.",
@@ -445,7 +446,7 @@ export const plugins: Plugin[] = [
     install: [
       "cd wp-content/plugins",
       "git clone https://github.com/gioxx/wp-stray-draft-guard stray-draft-guard",
-      "# Activate 'Stray Draft Guard': the fix works right away",
+      "# Activate 'Stray Draft Guard': the fix works right away (also available on the official WordPress.org directory)",
       "# Tools > Site Health lists the unpublished posts that share a slug with a published one",
     ],
   },
