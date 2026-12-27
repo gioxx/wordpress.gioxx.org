@@ -21,6 +21,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = (localStorage.getItem(STORAGE_KEY) as Theme | null) ?? "system";
+    // The server cannot read localStorage: apply the stored value after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(stored);
     setResolved(applyTheme(stored));
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
